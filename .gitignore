@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.qa/
+*.log
+# Original private reference files live only in this folder.
+/*.png
+/*.pdf
+/Sealed-popup-letter-reference-component.txt

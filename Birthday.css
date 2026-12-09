@@ -1,0 +1,302 @@
+.birthday-scene {
+  color: #403b2a;
+  container-type: inline-size;
+  text-align: center;
+}
+
+.birthday-theater {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  aspect-ratio: 2.25;
+  min-block-size: 11rem;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 2px 0 #fff9e2, 0 3px 0 #a2916b55, 0 1px 10px #362b2d23 inset;
+  perspective: 50rem;
+}
+
+.birthday-theater--blueberries {
+  background: radial-gradient(ellipse at 54% 19%, #f0eed0 0, #c4ccaa 41%, #82997b 100%);
+}
+
+.birthday-paper-hill {
+  position: absolute;
+  inset-inline: -9%;
+  bottom: -9%;
+  border-radius: 54% 45% 0 0;
+  box-shadow: 0 -1px #f9edc78a, 0 -3px 6px #242f2021;
+  transform-origin: bottom;
+  animation: birthday-fold-in 860ms both cubic-bezier(.2, .75, .27, 1);
+}
+
+.birthday-paper-hill--back {
+  height: 49%;
+  transform: rotate(-5deg);
+  background: linear-gradient(158deg, #b3bd87, #738e69);
+  --fold-angle: -5deg;
+}
+
+.birthday-paper-hill--front {
+  height: 34%;
+  border-radius: 73% 48% 0 0;
+  transform: rotate(7deg);
+  background: linear-gradient(159deg, #9eae76 8%, #6f8a61 80%);
+  --fold-angle: 7deg;
+  animation-delay: 100ms;
+}
+
+.birthday-pair {
+  z-index: 1;
+  display: block;
+  width: 44%;
+  max-width: 22rem;
+  min-width: min(51%, 9rem);
+  height: auto;
+  padding: clamp(5px, 1.25cqi, 10px);
+  background: #fcf5de;
+  border: 1px solid #fdf9ee;
+  box-shadow: 0 2px 1px #ded0aa, 0 9px 18px #30382360;
+  transform-origin: center 90%;
+  transform: rotate(-4deg);
+  animation: birthday-photo-in 900ms 125ms both cubic-bezier(.2, .8, .24, 1);
+}
+
+.birthday-sprig {
+  position: absolute;
+  z-index: 2;
+  bottom: -4%;
+  width: 10%;
+  height: 75%;
+  transform-origin: bottom center;
+  filter: drop-shadow(3px 5px 3px #2b412e55);
+  animation: birthday-fold-in 960ms 195ms both cubic-bezier(.2, .75, .27, 1);
+}
+
+.birthday-sprig--left {
+  left: 12%;
+  transform: rotate(-27deg);
+  --fold-angle: -27deg;
+}
+
+.birthday-sprig--right {
+  right: 11%;
+  height: 62%;
+  transform: rotate(29deg);
+  --fold-angle: 29deg;
+  animation-delay: 275ms;
+}
+
+.birthday-sprig::after {
+  content: '';
+  position: absolute;
+  inset: 2% auto 0 49%;
+  width: max(2px, 4%);
+  background: #344f3d;
+  border-radius: 90% 20% 0 0;
+  transform: rotate(-4deg);
+}
+
+.birthday-sprig i {
+  position: absolute;
+  width: 72%;
+  height: 22%;
+  inset: 17% auto auto -18%;
+  border-radius: 0 88% 0 88%;
+  background: linear-gradient(36deg, #526845, #80925e);
+  box-shadow: inset 0 1px #d4dc9b88;
+  transform: rotate(14deg);
+}
+
+.birthday-sprig i:nth-child(2) {
+  inset: 36% -20% auto auto;
+  border-radius: 88% 0 88% 0;
+  transform: rotate(-13deg);
+  background: linear-gradient(115deg, #6f8155, #9aa570);
+}
+
+.birthday-sprig i:nth-child(3) {
+  inset: 53% auto auto -30%;
+  width: 82%;
+  background: linear-gradient(36deg, #435f46, #6c855a);
+}
+
+.birthday-theater--earrings {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7%;
+  background: radial-gradient(ellipse at 49% 28%, #ece5d4, #d6cabe 54%, #a39b9b);
+}
+
+.birthday-earring-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 27%;
+  min-width: 5rem;
+  max-width: 11rem;
+  aspect-ratio: .83;
+  background: linear-gradient(152deg, #fff9e8, #eee0cb);
+  border: 1px solid #fff8df;
+  border-radius: 5% 5% 3% 3%;
+  box-shadow: 0 2px 0 #c5b597, 0 12px 24px #594c4e65;
+  transform: rotate(var(--fold-angle));
+  animation: birthday-mount-in 820ms both cubic-bezier(.2, .75, .27, 1);
+}
+
+.birthday-earring-card::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 1px solid #b0946b4d;
+  border-radius: 7% 7% 4% 4%;
+  pointer-events: none;
+}
+
+.birthday-earring-card--left {
+  --fold-angle: -8deg;
+}
+
+.birthday-earring-card--right {
+  --fold-angle: 7deg;
+  animation-delay: 125ms;
+}
+
+.birthday-earring-hook {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  width: 15%;
+  height: 25%;
+  border: solid #a89052;
+  border-width: 2px 2px 0 0;
+  border-radius: 70% 45% 0 0;
+  transform: translateX(-83%) rotate(-11deg);
+  box-shadow: 1px -1px #f8edb2 inset, 1px 1px 2px #4b3b2954;
+}
+
+.birthday-earring-card img {
+  position: relative;
+  display: block;
+  width: 96%;
+  height: auto;
+  margin-block-start: 22%;
+  filter: drop-shadow(2px 4px 2px #4b3a3266);
+}
+
+.birthday-theater--estuary {
+  background: linear-gradient(#dfdbc1 15%, #beccd0 52%, #477d75);
+}
+
+.birthday-estuary {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: center 55%;
+  animation: birthday-estuary-in 1.2s both cubic-bezier(.21, .75, .29, 1);
+}
+
+.birthday-reeds {
+  position: absolute;
+  bottom: -4%;
+  width: 24%;
+  height: 56%;
+  transform-origin: bottom center;
+  filter: drop-shadow(1px 2px 2px #1d382a88);
+  animation: birthday-fold-in 900ms 310ms both cubic-bezier(.21, .75, .29, 1);
+}
+
+.birthday-reeds::before,
+.birthday-reeds::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(104deg, #5a6e3c, #9d9b5c 67%, #d0b775);
+  clip-path: polygon(0 100%, 6% 60%, 11% 100%, 12% 18%, 18% 51%, 21% 100%, 33% 2%, 36% 38%, 29% 99%, 42% 39%, 46% 24%, 50% 37%, 47% 53%, 36% 99%, 64% 45%, 75% 34%, 79% 39%, 70% 51%, 48% 100%, 93% 79%, 100% 78%, 95% 83%, 73% 100%);
+}
+
+.birthday-reeds::after {
+  background: linear-gradient(99deg, #425738, #708154 75%, #949257);
+  transform: translate(-12%, 13%) scaleX(-1);
+}
+
+.birthday-reeds--left {
+  left: -7%;
+  transform: rotate(-6deg);
+  --fold-angle: -6deg;
+}
+
+.birthday-reeds--right {
+  right: -5%;
+  height: 42%;
+  transform: scaleX(-1) rotate(-8deg);
+  --fold-angle: -8deg;
+  --fold-direction: -1;
+  animation-delay: 380ms;
+}
+
+.birthday-details {
+  padding: clamp(0.9rem, 3vw, 1.35rem) 0.65rem 0.2rem;
+  animation: birthday-copy-in 520ms 230ms both ease-out;
+}
+
+.birthday-details h3 {
+  margin: 0 0 .28em;
+  color: #43352a;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.38rem, 4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.birthday-details p {
+  margin: .26em 0;
+  font-size: clamp(.875rem, 2.25vw, 1rem);
+  line-height: 1.5;
+}
+
+.birthday-details a {
+  display: inline-block;
+  margin-top: .65em;
+  color: #365641;
+  text-underline-offset: .22em;
+}
+
+.birthday-details a:focus-visible {
+  outline: 2px solid #365641;
+  outline-offset: .2em;
+}
+
+@keyframes birthday-fold-in {
+  from { opacity: .45; transform: scaleX(var(--fold-direction, 1)) rotate(var(--fold-angle, 0deg)) rotateX(-70deg) scaleY(.66); }
+  to { opacity: 1; transform: scaleX(var(--fold-direction, 1)) rotate(var(--fold-angle, 0deg)) rotateX(0) scaleY(1); }
+}
+
+@keyframes birthday-photo-in {
+  from { opacity: 0; transform: translateY(18%) rotate(-9deg) rotateX(-29deg); }
+  to { opacity: 1; transform: translateY(0) rotate(-4deg) rotateX(0); }
+}
+
+@keyframes birthday-mount-in {
+  from { opacity: 0; transform: translateY(16%) rotate(calc(var(--fold-angle) * .4)) scale(.92); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--fold-angle)) scale(1); }
+}
+
+@keyframes birthday-estuary-in {
+  from { opacity: .15; transform: scale(1.07) translateY(4%); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes birthday-copy-in {
+  from { opacity: 0; transform: translateY(.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-scene *, .birthday-scene *::before, .birthday-scene *::after { animation: none; }
+}
