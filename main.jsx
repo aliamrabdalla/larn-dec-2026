@@ -11,9 +11,9 @@ import { countdown, occasions } from './schedule.js'
 import './page.css'
 
 const letters = {
-  birthday: { Scene: Birthday, text: birthdayLetter, steps: ['Turn the leaf', 'Unfold the map'], motif: 'bird' },
-  anniversary: { Scene: Anniversary, text: anniversaryLetter, steps: ['Lift the petal'], motif: 'flower' },
-  christmas: { Scene: Christmas, text: christmasLetter, steps: [], motif: 'fir' },
+  birthday: { Scene: Birthday, text: birthdayLetter, steps: ['Turn the leaf'], motif: 'bird' },
+  anniversary: { Scene: Anniversary, text: anniversaryLetter, steps: ['Unfold our morning on the Tagus', 'See our dinner plans'], motif: 'flower' },
+  christmas: { Scene: Christmas, text: christmasLetter, steps: ['Open your Christmas gift'], motif: 'fir' },
 }
 const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
   && ['all', 'birthday'].includes(new URLSearchParams(location.search).get('preview'))
@@ -105,11 +105,17 @@ function App() {
         <div className="paper" ref={paperRef}>
           <div className="paper-face">
             <div className="scene" tabIndex="-1" ref={sceneFocus} aria-label={item.title+' popup'}>
-              <Scene stage={stage} active={!opening}/>
+              <Scene stage={stage} active={!opening && (item.id !== 'christmas' || stage > 0)}/>
             </div>
             <div className="letter-bottom">
               {stage < letter.steps.length && <button className="paper-tab" type="button" onClick={nextStage}>{letter.steps[stage]} <span aria-hidden="true">→</span></button>}
-              <div className="letter-copy">{letter.text.trim().split(/\r?\n\s*\r?\n/).map((p,i)=><p key={i}>{p}</p>)}</div>
+              {stage === 0 ? <div className="letter-copy">{letter.text.trim().split(/\r?\n\s*\r?\n/).map((p,i)=><p key={i}>{p}</p>)}</div> : <div className="gift-copy">
+                {item.id === 'birthday' && <p>I had your blueberries made into silver earrings for you. Tap either one to see the drawing again.</p>}
+                {item.id === 'anniversary' && <p>{stage === 1
+                  ? 'We get three hours out on the water together. Keep an eye out for spoonbills in the shallows!'
+                  : 'After a morning of birding, we have a table for two in Lisbon. I can’t wait to take you to dinner.'}</p>}
+                {item.id === 'christmas' && <p>These little bees are yours. Tap a photo to see the wings up close.</p>}
+              </div>}
               <img className="paper-imprint" src={import.meta.env.BASE_URL+'art/post/'+letter.motif+'-impression.png'} alt=""/>
             </div>
           </div>

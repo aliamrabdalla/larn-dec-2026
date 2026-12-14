@@ -6,6 +6,31 @@ const art = `${import.meta.env.BASE_URL}art/anniversary/`
 export default function Anniversary({ stage = 0 }) {
   if (stage === 1) {
     return (
+      <div className="anniversary-scene" key="tagus">
+        <figure className="anniversary-theater anniversary-theater--estuary">
+          <img
+            className="anniversary-estuary"
+            src={import.meta.env.BASE_URL + "art/generated/tagus-estuary.webp"}
+            alt="A small boat and wading birds in a cut-paper scene of the Tagus Estuary"
+          />
+          <div className="anniversary-reeds anniversary-reeds--left" aria-hidden="true" />
+          <div className="anniversary-reeds anniversary-reeds--right" aria-hidden="true" />
+        </figure>
+        <div className="anniversary-details">
+          <h3>Birdwatching in the Tagus Estuary</h3>
+          <p>Private three-hour boat trip for two</p>
+          <p><time dateTime="2027-02-07T10:00:00+00:00">February 7, 2027 · 10 AM Lisbon time</time></p>
+          <p className="anniversary-tour-note">We’ll head into the reserve with Carlos Cera, a local guide who grew up along the Tagus, and see what birds are out that morning.</p>
+          <a href="https://www.seabookings.com/experience/lisbon-birdwatching-boat-tour-on-tagus-natural-reserve/" target="_blank" rel="noreferrer">
+            View the birding trip <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    )
+  }
+
+  if (stage === 2) {
+    return (
       <div className="anniversary-scene" key="dinner">
         <figure className="anniversary-theater anniversary-theater--dinner">
           <img

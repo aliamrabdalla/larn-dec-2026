@@ -245,59 +245,6 @@
   filter: drop-shadow(2px 4px 2px #4b3a3266);
 }
 
-.birthday-theater--estuary {
-  background: linear-gradient(#dfdbc1 15%, #beccd0 52%, #477d75);
-}
-
-.birthday-estuary {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-  object-fit: cover;
-  object-position: center 55%;
-  animation: birthday-estuary-in 1.2s both cubic-bezier(.21, .75, .29, 1);
-}
-
-.birthday-reeds {
-  position: absolute;
-  bottom: -4%;
-  width: 24%;
-  height: 56%;
-  transform-origin: bottom center;
-  filter: drop-shadow(1px 2px 2px #1d382a88);
-  animation: birthday-fold-in 900ms 310ms both cubic-bezier(.21, .75, .29, 1);
-}
-
-.birthday-reeds::before,
-.birthday-reeds::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(104deg, #5a6e3c, #9d9b5c 67%, #d0b775);
-  clip-path: polygon(0 100%, 6% 60%, 11% 100%, 12% 18%, 18% 51%, 21% 100%, 33% 2%, 36% 38%, 29% 99%, 42% 39%, 46% 24%, 50% 37%, 47% 53%, 36% 99%, 64% 45%, 75% 34%, 79% 39%, 70% 51%, 48% 100%, 93% 79%, 100% 78%, 95% 83%, 73% 100%);
-}
-
-.birthday-reeds::after {
-  background: linear-gradient(99deg, #425738, #708154 75%, #949257);
-  transform: translate(-12%, 13%) scaleX(-1);
-}
-
-.birthday-reeds--left {
-  left: -7%;
-  transform: rotate(-6deg);
-  --fold-angle: -6deg;
-}
-
-.birthday-reeds--right {
-  right: -5%;
-  height: 42%;
-  transform: scaleX(-1) rotate(-8deg);
-  --fold-angle: -8deg;
-  --fold-direction: -1;
-  animation-delay: 380ms;
-}
-
 .birthday-details {
   padding: clamp(0.9rem, 3vw, 1.35rem) 0.65rem 0.2rem;
   animation: birthday-copy-in 520ms 230ms both ease-out;
@@ -310,24 +257,6 @@
   font-size: clamp(1.38rem, 4vw, 2rem);
   font-weight: 500;
   line-height: 1.08;
-}
-
-.birthday-details p {
-  margin: .26em 0;
-  font-size: clamp(.875rem, 2.25vw, 1rem);
-  line-height: 1.5;
-}
-
-.birthday-details a {
-  display: inline-block;
-  margin-top: .65em;
-  color: #365641;
-  text-underline-offset: .22em;
-}
-
-.birthday-details a:focus-visible {
-  outline: 2px solid #365641;
-  outline-offset: .2em;
 }
 
 @keyframes birthday-fold-in {
@@ -343,11 +272,6 @@
 @keyframes birthday-mount-in {
   from { opacity: 0; transform: translateY(16%) rotate(calc(var(--fold-angle) * .4)) scale(.92); }
   to { opacity: 1; transform: translateY(0) rotate(var(--fold-angle)) scale(1); }
-}
-
-@keyframes birthday-estuary-in {
-  from { opacity: .15; transform: scale(1.07) translateY(4%); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes birthday-copy-in {

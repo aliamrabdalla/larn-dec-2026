@@ -40,30 +40,6 @@ function EarringCard({ character, drawing, mockup, side, autoFlipDelay }) {
 }
 
 export default function Birthday({ stage = 0 }) {
-  if (stage === 2) {
-    return (
-      <div className="birthday-scene" key="tagus">
-        <figure className="birthday-theater birthday-theater--estuary">
-          <img
-            className="birthday-estuary"
-            src={`${artwork}generated/tagus-estuary.webp`}
-            alt="A small boat and wading birds in a cut-paper scene of the Tagus Estuary"
-          />
-          <div className="birthday-reeds birthday-reeds--left" aria-hidden="true" />
-          <div className="birthday-reeds birthday-reeds--right" aria-hidden="true" />
-        </figure>
-        <div className="birthday-details">
-          <h3>Birdwatching in the Tagus Estuary</h3>
-          <p>Private boat trip for two</p>
-          <p><time dateTime="2027-02-07T10:00:00+00:00">February 7, 2027 · 10 AM Lisbon time</time></p>
-          <a href="https://www.airbnb.com/experiences/6888827" target="_blank" rel="noreferrer">
-            View the birding trip <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    )
-  }
-
   if (stage === 1) {
     return (
       <div className="birthday-scene" key="earrings">

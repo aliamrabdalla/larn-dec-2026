@@ -189,3 +189,12 @@
   .is-flying .winter-bee, .winter-product-inner { animation: none; }
   .winter-ripple { display: none; }
 }
+
+.post-object[data-post-theme="christmas"] .post-impression {
+  width: 18%;
+  opacity: .68;
+}
+.reader[data-occasion="christmas"] .paper-imprint {
+  width: clamp(55px, 10vw, 90px);
+  opacity: .46;
+}
