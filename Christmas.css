@@ -68,35 +68,93 @@
 }
 .winter-product {
   min-height: 100px;
-  padding: 15px 20px;
-  display: grid;
-  place-items: center;
+  padding: clamp(20px, 5vw, 35px) clamp(14px, 4vw, 32px);
 }
-.winter-product-inner {
+.winter-product-inner { animation: winter-link-appear .58s ease-out both; }
+.winter-product-inner > h3 {
+  margin: 0 0 18px;
+  font: normal clamp(23px, 3.5vw, 30px)/1.15 Georgia, serif;
+  text-align: center;
+}
+.winter-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(7px, 2.5vw, 17px);
+}
+.winter-photo-card {
+  background: #fff9e9;
+  border: 0;
+  padding: clamp(3px, .7vw, 7px);
+  box-shadow: 0 2px 5px #59462946;
+  cursor: zoom-in;
+  transform: rotate(-2deg);
+}
+.winter-photo-card:nth-child(2) { transform: rotate(2deg); }
+.winter-photo-card:nth-child(3) { transform: rotate(-1deg); }
+.winter-photo-card img { display: block; width: 100%; height: auto; }
+.winter-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(1100px, calc(100% - 32px));
+  height: min(850px, calc(100dvh - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid #c3ae8b;
+  margin: auto;
+  background: #faf4e7;
+  color: #37342c;
+  box-shadow: 0 10px 70px #15282055;
+}
+.winter-viewer::backdrop { background: #142520d9; }
+.winter-viewer-layout { display: grid; height: 100%; grid-template-rows: auto minmax(0, 1fr); }
+.winter-viewer-bar {
   display: flex;
   align-items: center;
-  gap: 18px;
-  animation: winter-link-appear .58s ease-out both;
+  gap: 8px;
+  padding: 8px clamp(8px, 2vw, 18px);
 }
-.winter-portrait {
-  width: 69px;
-  height: 69px;
-  object-fit: cover;
-  border: 4px solid #fff9e9;
-  box-shadow: 0 2px 4px #5946293d;
-  transform: rotate(-4deg);
+.winter-viewer-bar h3 { flex: 1; margin: 0; font: normal clamp(17px, 3vw, 23px)/1.1 Georgia, serif; }
+.winter-viewer-bar button {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  background: #ebe2ce;
+  border: 1px solid #bfae8c;
+  border-radius: 3px;
+  color: #374138;
+  font: 15px/1.2 Georgia, serif;
+  cursor: pointer;
 }
-.winter-product h3 {
-  margin: 0 0 4px;
-  font: normal clamp(23px, 3.5vw, 30px)/1.15 Georgia, serif;
-  letter-spacing: -.025em;
+.winter-viewer-scroll {
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  background: #22342f;
+  overscroll-behavior: contain;
+  container-type: size;
 }
-.winter-product a {
-  display: inline-block;
-  padding-block: 6px;
-  color: #475e4b;
-  font: 15px/1.3 Georgia, serif;
-  text-underline-offset: 4px;
+.winter-viewer-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.winter-viewer-scroll.is-zoomed { cursor: grab; }
+.winter-viewer-scroll.is-zoomed:active { cursor: grabbing; }
+.winter-viewer-scroll.is-zoomed .winter-viewer-image {
+  margin: auto;
+  width: min(240cqw, calc(240cqh * var(--photo-ratio)));
+  height: auto;
+  max-width: none;
+}
+@media (max-width: 550px) {
+  .winter-viewer { width: 100%; height: 100dvh; border: 0; }
+  .winter-viewer-bar { padding-top: max(8px, env(safe-area-inset-top)); }
 }
 @keyframes winter-bee-flight {
   0% { opacity: 0; left: 48%; top: 99%; transform: translate(-50%, -50%) rotate(22deg) scale(.3); }
