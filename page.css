@@ -97,3 +97,5 @@ button:focus-visible, a:focus-visible { outline: 3px solid #dca862; outline-offs
 @media (prefers-reduced-motion:reduce) { .paper-tab span { animation:none; } }
 
 .gift-copy { font:clamp(19px, 2.3vw, 23px)/1.7 Georgia,serif; }
+
+.letter-aside { font-size: calc(1em - 4pt); }

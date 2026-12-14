@@ -107,17 +107,19 @@ function App() {
             <div className="scene" tabIndex="-1" ref={sceneFocus} aria-label={item.title+' popup'}>
               <Scene stage={stage} active={!opening && (item.id !== 'christmas' || stage > 0)}/>
             </div>
-            <div className="letter-bottom">
+            {(item.id !== 'christmas' || stage === 0) && <div className="letter-bottom">
               {stage < letter.steps.length && <button className="paper-tab" type="button" onClick={nextStage}>{letter.steps[stage]} <span aria-hidden="true">→</span></button>}
-              {stage === 0 ? <div className="letter-copy">{letter.text.trim().split(/\r?\n\s*\r?\n/).map((p,i)=><p key={i}>{p}</p>)}</div> : <div className="gift-copy">
+              {stage === 0 ? <div className="letter-copy">{letter.text.trim().split(/\r?\n\s*\r?\n/).map((p,i)=><p key={i}>{item.id === 'anniversary'
+                  ? p.split(/(\*[^*\n]+\*)/).map((part, index) => part.startsWith('*') && part.endsWith('*')
+                    ? <em className="letter-aside" key={index}>{part.slice(1, -1)}</em> : part)
+                  : p}</p>)}</div> : <div className="gift-copy">
                 {item.id === 'birthday' && <p>I had your blueberries made into silver earrings for you. Tap either one to see the drawing again.</p>}
                 {item.id === 'anniversary' && <p>{stage === 1
-                  ? 'We get three hours out on the water together. Keep an eye out for spoonbills in the shallows!'
+                  ? 'We’ll head into the reserve with Carlos Cera, a local guide who grew up along the Tagus, and see what birds are out that morning. Keep an eye out for spoonbills in the shallows!'
                   : 'After a morning of birding, we have a table for two in Lisbon. I can’t wait to take you to dinner.'}</p>}
-                {item.id === 'christmas' && <p>These little bees are yours. Tap a photo to see the wings up close.</p>}
               </div>}
               <img className="paper-imprint" src={impressionFor(item.id)} alt=""/>
-            </div>
+            </div>}
           </div>
         </div>
       </article>
