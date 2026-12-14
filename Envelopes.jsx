@@ -1,14 +1,19 @@
 import React, { useLayoutEffect, useRef } from "react";
 import "./Envelopes.css";
+import christmasSprig from "./artwork/fir-impression.png";
 
 const POST = `${import.meta.env.BASE_URL}art/post/`;
 const END = 5.25;
 const PULL = 0.85;
 const themes = {
-  birthday: { name: "birthday", imprint: "❧", impression: "bird" },
-  anniversary: { name: "anniversary", imprint: "✿", impression: "flower" },
-  christmas: { name: "Christmas", imprint: "✧", impression: "fir" },
+  birthday: { name: "birthday", imprint: "❧", impression: POST + "bird-impression.png" },
+  anniversary: { name: "anniversary", imprint: "✿", impression: POST + "flower-impression.png" },
+  christmas: { name: "Christmas", imprint: "✧", impression: christmasSprig },
 };
+
+export function impressionFor(occasion) {
+  return themes[occasion].impression;
+}
 
 // The hinge, extraction and pop-up timing follows Kedhareswer Naidu's
 // Sealed Popup Letter. See public/art/post/LICENSE.txt.
@@ -86,7 +91,7 @@ function Card({ children, theme }) {
         <span className="post-front-leaf">
           <span className="post-cover-outside">
             <span className="post-stationery-rule" />
-            <img className="post-cover-print" src={`${POST}${theme.impression}-impression.png`} alt="" />
+            <img className="post-cover-print" src={theme.impression} alt="" />
             <i>For Lauren</i>
           </span>
           <span className="post-cover-inside"><span className="post-stationery-rule" /></span>
@@ -113,7 +118,7 @@ function Paper({ occasion, animate = false, children, artRef }) {
         <span className="post-side post-side--left" />
         <span className="post-side post-side--right" />
         <span className="post-bottom-shadow"><span className="post-bottom" /></span>
-        <img className="post-impression" src={`${POST}${theme.impression}-impression.png`} alt="" />
+        <img className="post-impression" src={theme.impression} alt="" />
       </span>
       <span className="post-moving post-flap-travel">
         <span className="post-flap">

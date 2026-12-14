@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Envelope, Opening } from './Envelopes.jsx'
+import { Envelope, Opening, impressionFor } from './Envelopes.jsx'
 import Birthday from './Birthday.jsx'
 import Anniversary from './Anniversary.jsx'
 import Christmas from './Christmas.jsx'
@@ -11,9 +11,9 @@ import { countdown, occasions } from './schedule.js'
 import './page.css'
 
 const letters = {
-  birthday: { Scene: Birthday, text: birthdayLetter, steps: ['Turn the leaf'], motif: 'bird' },
-  anniversary: { Scene: Anniversary, text: anniversaryLetter, steps: ['Unfold our morning on the Tagus', 'See our dinner plans'], motif: 'flower' },
-  christmas: { Scene: Christmas, text: christmasLetter, steps: ['Open your Christmas gift'], motif: 'fir' },
+  birthday: { Scene: Birthday, text: birthdayLetter, steps: ['Turn the leaf'] },
+  anniversary: { Scene: Anniversary, text: anniversaryLetter, steps: ['Unfold our morning on the Tagus', 'See our dinner plans'] },
+  christmas: { Scene: Christmas, text: christmasLetter, steps: ['Open your Christmas gift'] },
 }
 const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
   && ['all', 'birthday'].includes(new URLSearchParams(location.search).get('preview'))
@@ -116,7 +116,7 @@ function App() {
                   : 'After a morning of birding, we have a table for two in Lisbon. I can’t wait to take you to dinner.'}</p>}
                 {item.id === 'christmas' && <p>These little bees are yours. Tap a photo to see the wings up close.</p>}
               </div>}
-              <img className="paper-imprint" src={import.meta.env.BASE_URL+'art/post/'+letter.motif+'-impression.png'} alt=""/>
+              <img className="paper-imprint" src={impressionFor(item.id)} alt=""/>
             </div>
           </div>
         </div>
