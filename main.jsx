@@ -87,12 +87,22 @@ function App() {
     setOpening(false)
     window.scrollTo(0, 0)
   }
+  function goBack() {
+    if (stage === 0) {
+      reseal()
+      return
+    }
+    lastAdvance.current = -Infinity
+    setStage(stage - 1)
+    window.scrollTo(0, 0)
+    sceneFocus.current?.focus({preventScroll:true})
+  }
   function nextStage() {
     const time = performance.now()
     if (opening || time - lastAdvance.current < 500) return
     lastAdvance.current = time
     setStage(s => Math.min(letters[item.id].steps.length, s + 1))
-    sceneFocus.current?.scrollIntoView({block:'start', behavior:'instant'})
+    window.scrollTo(0, 0)
     sceneFocus.current?.focus({preventScroll:true})
   }
   const letter = item && letters[item.id]
@@ -101,7 +111,11 @@ function App() {
     <header className="mast"><span className="sender">A <i aria-hidden="true">/</i> L</span></header>
     {!item ? <Desk onOpen={openLetter} previous={previous.current}/> : <>
       <article className="reader" data-occasion={item.id} aria-label={item.title+' letter'} inert={opening} aria-hidden={opening || undefined}>
-        <div className="reader-nav"><button type="button" onClick={reseal}>← Reseal letter</button></div>
+        <div className="reader-nav">
+          <button type="button" onClick={goBack}>
+            <span aria-hidden="true">← </span>{stage === 0 ? 'Reseal letter' : stage === 1 ? 'Back to letter' : 'Back to birding'}
+          </button>
+        </div>
         <div className="paper" ref={paperRef}>
           <div className="paper-face">
             <div className="scene" tabIndex="-1" ref={sceneFocus} aria-label={item.title+' popup'}>
